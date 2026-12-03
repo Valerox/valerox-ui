@@ -1,0 +1,73 @@
+{
+  "manifestVersion": 3,
+  "name": "valerox-dev.de",
+  "namespace": "vx",
+  "files": [
+    "components/AlbumCover/README.md",
+    "components/Button/README.md",
+    "components/Navigation/README.md",
+    "components/Notice/README.md",
+    "components/PhotoGrid/README.md",
+    "components/ProjectRow/README.md",
+    "components/StatTile/README.md",
+    "components/StatusBadge/README.md",
+    "components/Tag/README.md",
+    "components/Viewer/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AlbumCover",
+      "group": "Galerie",
+      "summary": "Kachel für ein Reise-Album in der Galerie-Übersicht."
+    },
+    {
+      "name": "Button",
+      "group": "Aktionen",
+      "summary": "Aktion oder Link im Look der Seite: vx-btn ist der sekundäre Button mit Rand line-strong, vx-btn--primary die eine Hauptaktion (accent mit on-accent)."
+    },
+    {
+      "name": "Navigation",
+      "group": "Navigation",
+      "summary": "Kopf- und Fußzeile jeder Seite."
+    },
+    {
+      "name": "Notice",
+      "group": "Feedback",
+      "summary": "Hinweiskasten für eine Einschränkung, die man vor dem Öffnen einer App wissen sollte."
+    },
+    {
+      "name": "PhotoGrid",
+      "group": "Galerie",
+      "summary": "Zwei Raster für Fotos."
+    },
+    {
+      "name": "ProjectRow",
+      "group": "Projekte",
+      "summary": "Eine Eigenentwicklung in der Projektliste: Screenshot links, Titel mit Status, Beschreibung, Tags, rechts „App öffnen“ und „Details“."
+    },
+    {
+      "name": "StatTile",
+      "group": "Pi-Bereich",
+      "summary": "Der Bereich „Läuft auf meinem Raspberry Pi“ als ruhiger Streifen zwischen zwei Haarlinien (vx-strip): links Überschrift und ein Satz, rechts Kennzahlen (vx-sta…"
+    },
+    {
+      "name": "StatusBadge",
+      "group": "Status",
+      "summary": "Zeigt, ob eine App erreichbar ist."
+    },
+    {
+      "name": "Tag",
+      "group": "Status",
+      "summary": "Kleine Pille für Technik und Eigenschaften. vx-tag (Fläche surface-2, Text muted, Mono 12px) nennt eine Technologie; vx-tag--accent markiert den „Demo-Modus“ m…"
+    },
+    {
+      "name": "Viewer",
+      "group": "Galerie",
+      "summary": "Vollbild-Ansicht eines Fotos, immer dunkel (viewer-bg), auch im Light-Theme."
+    }
+  ],
+  "assetGroups": []
+}

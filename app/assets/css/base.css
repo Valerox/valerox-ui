@@ -1,0 +1,181 @@
+/*
+ * Shared additions on top of tokens.css + components.css (design source):
+ * fonts, type styles, layout shell, motion and fixes to the design's classes.
+ * Same rules as the design: vx- prefix, tokens only, no shadows/gradients.
+ * Hover changes colour or border (plus small icon nudges, see "Motion").
+ * App-specific page layouts belong in the app, not here.
+ */
+
+/* Self-hosted variable fonts (@fontsource-variable/*) register as "<Name> Variable". */
+:root {
+  --font-display: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --section-gap: clamp(64px, 8cqw, 96px); /* space-8 on phones, space-9 on desktop */
+  /* Motion: strong custom curves – the built-in CSS easings are too weak */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* enter/exit, press, nudges */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* on-screen movement */
+  --dur-hover: 150ms; /* colour and border changes */
+  --dur-press: 160ms; /* scale on :active */
+  color-scheme: dark;
+}
+[data-theme="light"] { color-scheme: light; }
+
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+.vx-wrap { width: 100%; } /* flex item in .vx-root: auto margins would otherwise shrink it */
+img { max-width: 100%; height: auto; display: block; }
+
+.vx-root { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.vx-main { flex: 1 0 auto; padding-bottom: var(--space-10); }
+
+.vx-skip {
+  position: absolute; left: 12px; top: -100px; z-index: 10;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--on-accent); font-weight: 600;
+}
+.vx-skip:focus { top: 12px; }
+.vx-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Type styles (fluid, values from the token notes) */
+.vx-display { margin: 0; font: 600 clamp(48px, 7cqw, 96px)/0.96 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
+.vx-title { margin: 0; font: 600 clamp(28px, 3cqw, 40px)/1.1 var(--font-display); letter-spacing: -0.025em; }
+.vx-heading { margin: 0; font: 600 clamp(26px, 2.6cqw, 34px)/1.15 var(--font-display); letter-spacing: -0.025em; }
+.vx-subheading { margin: 0; font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.vx-lead { margin: 0; font: 400 clamp(18px, 1.6cqw, 21px)/1.5 var(--font-sans); color: var(--muted); max-width: 40ch; text-wrap: pretty; }
+.vx-meta { font: 400 13px/1.4 var(--font-mono); color: var(--muted); }
+.vx-muted { color: var(--muted); }
+
+/* Theme toggle: the icon follows data-theme via CSS, so there is no flash.
+   Both icons share one grid cell and crossfade (blur bridges the swap). */
+.vx-theme-toggle { display: inline-grid; place-items: center; }
+.vx-theme-toggle .vx-icon {
+  grid-area: 1 / 1;
+  transition: opacity 200ms var(--ease-out), scale 300ms var(--ease-out), rotate 300ms var(--ease-out), filter 200ms var(--ease-out);
+}
+.vx-theme-icon--moon,
+[data-theme="light"] .vx-theme-icon--sun { opacity: 0; scale: 0.6; rotate: -90deg; filter: blur(2px); }
+[data-theme="light"] .vx-theme-icon--moon { opacity: 1; scale: 1; rotate: 0deg; filter: none; }
+
+.vx-nav__links { display: flex; gap: 4px 24px; }
+.vx-footer__links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.vx-footer__copy { font-size: 13.5px; color: var(--muted); }
+
+/* Sections */
+.vx-section { margin-top: var(--section-gap); scroll-margin-top: 24px; }
+.vx-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: var(--space-6); }
+.vx-section-head__text { display: flex; flex-direction: column; gap: 12px; }
+.vx-section-head p { margin: 0; color: var(--muted); max-width: var(--measure); }
+
+/* Project list */
+.vx-projects { border-top: 1px solid var(--line); }
+.vx-project__shot img { width: 100%; height: 100%; object-fit: cover; }
+.vx-project__title a { color: inherit; }
+/* Offline or archived: greyed out, word + dashed button carry the meaning */
+.vx-project--off .vx-project__shot { opacity: 0.55; filter: grayscale(1); }
+.vx-project--off .vx-project__title { color: var(--muted); }
+.vx-empty { padding-block: var(--space-6); color: var(--muted); border-bottom: 1px solid var(--line); margin: 0; }
+
+/* Pi strip */
+.vx-strip__text { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; }
+.vx-strip__text h2 { margin: 0; font: 600 28px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.vx-strip__text p { margin: 0; color: var(--muted); font-size: 15px; }
+.vx-strip__stats { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; margin: 0; }
+.vx-strip__list { display: flex; flex-wrap: wrap; gap: 20px 40px; margin: 0; }
+.vx-strip__list dd { margin: 0; }
+
+/* Inline text link with optional icon */
+.vx-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap-min); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .vx-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+}
+
+/* Long-form text (Markdown content) */
+.vx-prose { font: 400 16px/1.55 var(--font-sans); }
+.vx-prose > :first-child { margin-top: 0; }
+.vx-prose h2 { margin: 2em 0 0.6em; font: 600 clamp(26px, 2.6cqw, 34px)/1.15 var(--font-display); letter-spacing: -0.025em; }
+.vx-prose h3 { margin: 1.6em 0 0.5em; font: 600 20px/1.25 var(--font-display); letter-spacing: -0.015em; }
+.vx-prose ul, .vx-prose ol { margin: 0 0 1.1em; padding-left: 1.3em; max-width: var(--measure); }
+.vx-prose li { margin-bottom: 0.35em; }
+.vx-prose a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .vx-prose a:hover { color: var(--accent); text-decoration-color: currentColor; }
+}
+.vx-prose h2 a, .vx-prose h3 a { text-decoration: none; }
+.vx-prose code { font: 400 0.9em var(--font-mono); background: var(--surface-2); padding: 1px 5px; border-radius: var(--radius-xs); }
+.vx-prose strong { font-weight: 600; }
+.vx-prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+
+/* Fix for components.css: `.vx-root a { color: inherit }` (0,1,1) beats
+   `.vx-btn--primary` (0,1,0) on links, giving ink on accent (2.2:1).
+   Restores on-accent (≥4.5:1). Report back to the design source. */
+.vx-root .vx-btn--primary { color: var(--on-accent); }
+
+/* ---------- Motion ----------
+   Hover: colour/border only, short `ease` (seen tens of times per visit).
+   Press: subtle scale with a strong ease-out, so controls feel heard.
+   Keyboard-driven states (focus ring, skip link) never animate.
+   Only transform-like properties, opacity, colour and filter are animated. */
+.vx-btn,
+.vx-icon-btn {
+  transition:
+    border-color var(--dur-hover) ease,
+    color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease,
+    filter var(--dur-hover) ease,
+    scale var(--dur-press) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* Only real controls get press feedback – not the dashed "offline" note (a span) */
+:where(a.vx-btn, button.vx-btn, .vx-icon-btn):active { scale: 0.97; }
+
+.vx-navlink,
+.vx-back,
+.vx-link,
+.vx-prose a,
+.vx-project__title,
+.vx-album__title {
+  transition: color var(--dur-hover) ease, text-decoration-color var(--dur-hover) ease;
+}
+.vx-status { transition: color 200ms ease; }
+
+/* Icon nudges: the arrow points where the link goes */
+.vx-icon { transition: translate 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .vx-back:hover .vx-icon--arrow-left { translate: -3px 0; }
+  .vx-btn:hover .vx-icon--arrow-right { translate: 3px 0; }
+  :where(.vx-btn, .vx-link):hover .vx-icon--external { translate: 2px -2px; }
+}
+
+/* Page entrance: one short, staggered rise per page (set --enter-delay inline).
+   Pure CSS, so it plays on the server-rendered HTML without waiting for JS. */
+@keyframes vx-rise { from { opacity: 0; translate: 0 10px; } }
+.vx-enter { animation: vx-rise 500ms var(--ease-out) both; animation-delay: var(--enter-delay, 0ms); }
+
+/* "Live" indicator: a soft ping signals that the numbers refresh */
+.vx-live svg { overflow: visible; }
+.vx-live__ping { transform-box: fill-box; transform-origin: center; animation: vx-ping 2.4s var(--ease-out) infinite; }
+@keyframes vx-ping {
+  from { transform: scale(1); opacity: 0.5; }
+  60%, to { transform: scale(2.6); opacity: 0; }
+}
+
+/* Numbers that refresh in place must not shift their neighbours */
+.vx-stat__value, .vx-meta { font-variant-numeric: tabular-nums; }
+
+/* Theme switch crossfades the whole page (View Transitions, see ThemeToggle.vue) */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 240ms; animation-timing-function: ease; }
+
+/* Reduced motion = fewer, gentler animations: keep fades, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes vx-fade { from { opacity: 0; } }
+  .vx-enter { animation-name: vx-fade; animation-duration: 200ms; }
+  .vx-live__ping { animation: none; opacity: 0; }
+  .vx-icon { transition: none; translate: none !important; }
+  .vx-theme-toggle .vx-icon { scale: 1 !important; rotate: 0deg !important; transition-property: opacity, filter; }
+}

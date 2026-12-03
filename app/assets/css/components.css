@@ -1,0 +1,103 @@
+/* Component classes – copied from design/components/bundle.css. Keep in sync with the design source; additions and fixes go to base.css.
+   Deviation from the source: every :hover rule is gated behind (hover:hover) and (pointer:fine), so taps on touch screens leave no sticky hover state. */
+/* valerox-dev.de – Komponenten. Setzt tokens.css voraus. Klassen mit Präfix vx-. */
+.vx-page{container-type:inline-size;container-name:page}
+.vx-root{font-family:var(--font-sans);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+.vx-root *,.vx-root *::before,.vx-root *::after{box-sizing:border-box}
+.vx-root a{color:inherit;text-decoration:none}
+.vx-root :where(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vx-wrap{max-width:var(--content-max);margin:0 auto;padding-inline:var(--gutter)}
+.vx-eyebrow{font:500 12.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vx-prose p{margin:0 0 1.1em;max-width:var(--measure);text-wrap:pretty}
+
+/* Button */
+.vx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--button-h);padding:0 22px;border-radius:var(--radius-sm);font:500 15px/1 var(--font-sans);border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+@media (hover:hover) and (pointer:fine){.vx-btn:hover{border-color:var(--ink)}}
+.vx-btn--primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.vx-btn--primary:hover{filter:brightness(1.08);border-color:var(--accent)}}
+.vx-btn--sm{min-height:var(--tap-min);padding:0 16px;font-size:14px}
+.vx-btn--off{color:var(--muted);border-style:dashed;cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.vx-btn--off:hover{border-color:var(--line-strong)}}
+.vx-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--tap-min);height:var(--tap-min);border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+@media (hover:hover) and (pointer:fine){.vx-icon-btn:hover{border-color:var(--ink)}}
+
+/* Navigation */
+.vx-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:16px}
+.vx-wordmark{display:inline-flex;align-items:center;min-height:var(--tap-min);font:600 20px/1 var(--font-display);letter-spacing:-.02em}
+.vx-wordmark span{color:var(--accent)}
+.vx-navlink{display:inline-flex;align-items:center;min-height:var(--tap-min);padding:0 4px;font-size:14.5px;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.vx-navlink:hover{color:var(--ink)}}
+.vx-navlink[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+.vx-back{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap-min);color:var(--muted);font-size:14.5px}
+@media (hover:hover) and (pointer:fine){.vx-back:hover{color:var(--ink)}}
+.vx-footer{border-top:1px solid var(--line)}
+.vx-footer__in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:28px 36px}
+@container page (max-width:640px){.vx-nav__links{order:3;width:100%;justify-content:space-between}}
+
+/* Tag, Status, Hinweis */
+.vx-tag{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:var(--radius-pill);background:var(--surface-2);font:500 12px/1 var(--font-mono);color:var(--muted)}
+.vx-tag--accent{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.vx-status{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:var(--radius-pill);border:1px solid currentColor;font:600 13px/1 var(--font-sans);white-space:nowrap}
+.vx-status--online{color:var(--accent)}
+.vx-status--wip{color:var(--ink)}
+.vx-status--off{color:var(--muted)}
+.vx-notice{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border:1px solid var(--accent);border-radius:var(--radius-md);background:var(--surface)}
+.vx-notice p{margin:0;max-width:72ch}
+
+/* Fotos */
+.vx-cap{position:absolute;left:12px;bottom:12px;padding:4px 8px;border-radius:var(--radius-xs);background:var(--scrim);color:var(--scrim-ink);font:500 11.5px/1.2 var(--font-mono)}
+.vx-photo{position:relative;display:block;overflow:hidden;border-radius:var(--radius-xs);background:var(--tone-1)}
+@media (hover:hover) and (pointer:fine){.vx-photo:hover{outline:2px solid var(--accent);outline-offset:-2px}}
+.vx-masonry{columns:4;column-gap:var(--space-3)}
+.vx-masonry>*{margin-bottom:var(--space-3);break-inside:avoid}
+.vx-collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);grid-auto-rows:clamp(160px,21cqw,300px)}
+.vx-collage .vx-span2{grid-column:span 2}
+@container page (max-width:1000px){.vx-masonry{columns:3}}
+@container page (max-width:640px){.vx-masonry{columns:2;column-gap:var(--space-2)}.vx-masonry>*{margin-bottom:var(--space-2)}.vx-collage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Album */
+.vx-albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-7) var(--space-4)}
+.vx-albums .vx-wide{grid-column:1/-1}
+.vx-album{display:block}
+.vx-album__cover{position:relative;aspect-ratio:4/3;border-radius:var(--radius-md);overflow:hidden;background:var(--tone-1)}
+.vx-wide .vx-album__cover{aspect-ratio:21/9}
+.vx-album__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding-top:var(--space-4)}
+.vx-album__title{margin:0;font:600 clamp(26px,2.6cqw,34px)/1.15 var(--font-display);letter-spacing:-.025em}
+@media (hover:hover) and (pointer:fine){.vx-album:hover .vx-album__title{color:var(--accent)}}
+.vx-album__meta{font:400 13px/1.4 var(--font-mono);color:var(--muted)}
+@container page (max-width:640px){.vx-albums{grid-template-columns:minmax(0,1fr);gap:36px}.vx-wide .vx-album__cover{aspect-ratio:4/3}}
+
+/* Projektzeile */
+.vx-project{display:flex;flex-wrap:wrap;gap:20px clamp(24px,3.5cqw,48px);align-items:center;padding-block:clamp(24px,3cqw,40px);border-bottom:1px solid var(--line)}
+.vx-project__shot{position:relative;flex:0 1 340px;min-width:min(100%,240px);aspect-ratio:16/10;background:var(--surface-2);border-radius:var(--radius-md);overflow:hidden}
+.vx-project__body{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.vx-project__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.vx-project__title{margin:0;font:600 clamp(26px,2.6cqw,34px)/1.1 var(--font-display);letter-spacing:-.025em}
+@media (hover:hover) and (pointer:fine){.vx-project:hover .vx-project__title{color:var(--accent)}}
+.vx-project__desc{margin:0;color:var(--muted);max-width:52ch;text-wrap:pretty}
+.vx-project__tags{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.vx-project__actions{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px}
+.vx-shot-ui{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:9px}
+.vx-shot-ui i{display:block;border-radius:3px;background:var(--line-strong);opacity:.5}
+
+/* Kennzahl */
+.vx-stat{display:flex;flex-direction:column;gap:2px}
+.vx-stat__value{font:600 30px/1.2 var(--font-display);letter-spacing:-.02em}
+.vx-strip{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-block:clamp(24px,3cqw,36px);border-block:1px solid var(--line)}
+.vx-live{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--font-mono);color:var(--accent)}
+
+/* Lightbox */
+.vx-viewer{display:flex;flex-direction:column;background:var(--viewer-bg);color:var(--viewer-ink);border-radius:var(--radius-lg);overflow:hidden}
+.vx-viewer__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.vx-viewer__count{font:400 13px/1 var(--font-mono);color:var(--viewer-muted);white-space:nowrap}
+.vx-viewer .vx-icon-btn,.vx-viewer .vx-btn{border-color:var(--viewer-line);color:var(--viewer-ink)}
+@media (hover:hover) and (pointer:fine){.vx-viewer .vx-icon-btn:hover,.vx-viewer .vx-btn:hover{border-color:var(--viewer-ink)}}
+.vx-viewer__stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 20px 16px}
+.vx-viewer__arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:var(--radius-pill);border:1px solid var(--viewer-line);background:var(--viewer-btn);color:var(--viewer-ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vx-viewer__arrow--prev{left:24px}
+.vx-viewer__arrow--next{right:24px}
+.vx-exif{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0;padding:14px 20px;border-top:1px solid var(--viewer-line)}
+.vx-exif div{display:flex;flex-direction:column;gap:2px}
+.vx-exif dt{font:500 11.5px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--viewer-muted)}
+.vx-exif dd{margin:0;font:400 13.5px/1.3 var(--font-mono)}
+@container page (max-width:640px){.vx-exif{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

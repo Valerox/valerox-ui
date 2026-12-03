@@ -1,0 +1,162 @@
+/* valerox-dev.de — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #0b0c0e; /* Seitenhintergrund. Grund für `ink` und `muted` (beide ≥4,5:1 in Dark und Light). */
+  --surface: #131519; /* Karten, Seitenleisten, Kästen. Text: `ink`, `muted`. */
+  --surface-2: #1b1e23; /* Screenshot-Flächen, Tags, Thumbnails und Hover-Flächen auf `surface` oder `bg`. Text: `ink`, `muted`. */
+  --line: #d2dcf024; /* Haarlinien zwischen Abschnitten und um Karten. Nur dekorativ; Ränder von Bedienelementen nutzen `line-strong`. */
+  --line-strong: #707682; /* Rand von Buttons, Statusanzeigen und Tags mit Bedeutung. Mind. 3:1 auf `bg`, `surface` und `surface-2` in beiden Themes. */
+  --ink: #eef0f3; /* Haupttext, Überschriften, Icons. Auf `bg`, `surface`, `surface-2`. */
+  --muted: #a0a6b0; /* Sekundärtext, Meta-Zeilen, Beschreibungen. Auf `bg`, `surface`, `surface-2` (≥4,5:1). */
+  --accent: #7aa2ff; /* Die eine Akzentfarbe: primärer Button, Fokusring, Status „Online“, Link-Hover. Als Text auf `bg`, `surface`, `surface-2` ≥4,5:1. */
+  --on-accent: #0a1226; /* Text und Icons auf einer `accent`-Fläche (primärer Button). */
+  --scrim: #08090ba8; /* Dunkle Fläche hinter Bildunterschriften auf Fotos. Gleich in beiden Themes, weil Fotos nicht umschalten. Text: `scrim-ink`. */
+  --scrim-ink: #eef0f3; /* Text auf `scrim`. */
+  --viewer-bg: #07080a; /* Hintergrund der Lightbox. Immer dunkel, in beiden Themes. */
+  --viewer-ink: #eef0f3; /* Text und Icons in der Lightbox auf `viewer-bg`. */
+  --viewer-muted: #a0a6b0; /* Beschriftungen (EXIF-Labels, Zähler) in der Lightbox auf `viewer-bg`. */
+  --viewer-line: #ffffff80; /* Rand von Bedienelementen und Trennlinie in der Lightbox. ≥3:1 auf `viewer-bg`. */
+  --viewer-btn: #08090bb8; /* Halbtransparente Fläche der Pfeil-Buttons über dem Foto. */
+  --tone-1: #2f3a44; /* Platzhalter für Fotos (Schiefer). Nur solange kein echtes Bild vorhanden ist. */
+  --tone-2: #463a2e; /* Platzhalter für Fotos (Braun). */
+  --tone-3: #2c3b36; /* Platzhalter für Fotos (Grün). */
+  --tone-4: #2f3147; /* Platzhalter für Fotos (Indigo). */
+  --tone-5: #3f3232; /* Platzhalter für Fotos (Rotbraun). */
+  --tone-6: #3a3d2c; /* Platzhalter für Fotos (Oliv). */
+}
+[data-theme="light"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #eff0f2;
+  --line: #10121624;
+  --line-strong: #838995;
+  --ink: #101216;
+  --muted: #555b66;
+  --accent: #2f55c9;
+  --on-accent: #ffffff;
+  --scrim: #08090ba8;
+  --scrim-ink: #eef0f3;
+  --viewer-bg: #07080a;
+  --viewer-ink: #eef0f3;
+  --viewer-muted: #a0a6b0;
+  --viewer-line: #ffffff80;
+  --viewer-btn: #08090bb8;
+  --tone-1: #2f3a44;
+  --tone-2: #463a2e;
+  --tone-3: #2c3b36;
+  --tone-4: #2f3147;
+  --tone-5: #3f3232;
+  --tone-6: #3a3d2c;
+}
+:root {
+  --space-1: 4px; /* Abstand zwischen Icon und Text in Tags. */
+  --space-2: 8px; /* Lücke zwischen Tags, Mobile-Rasterlücke. */
+  --space-3: 12px; /* Lücke im Foto-Raster und zwischen Buttons. */
+  --space-4: 16px; /* Standardlücke in Grids, Innenabstand kleiner Kästen. */
+  --space-5: 24px; /* Innenabstand von Karten, Lücke zwischen Projektkarten. */
+  --space-6: 32px; /* Abstand zwischen Textblöcken. */
+  --space-7: 48px; /* Abstand zwischen Abschnittskopf und Inhalt, Album-Raster. */
+  --space-8: 64px; /* Abschnittsabstand auf dem Handy. */
+  --space-9: 96px; /* Abschnittsabstand auf dem Desktop. */
+  --space-10: 128px; /* Größter Abstand: Ende der Seite vor dem Footer. */
+  --radius-xs: 4px; /* Fotos im Raster, Lightbox-Bild. */
+  --radius-sm: 6px; /* Buttons, Icon-Buttons. */
+  --radius-md: 8px; /* Album-Cover, Screenshots, Hinweis-Kasten. */
+  --radius-lg: 10px; /* Seitenleiste, Kennzahlen-Kacheln, Lightbox-Rahmen. */
+  --radius-pill: 999px; /* Statusanzeige und Tags. */
+  --content-max: 1360px; /* Maximale Breite des Inhalts. */
+  --gutter: clamp(20px,4.5cqw,64px); /* Seitenrand links und rechts. */
+  --measure: 62ch; /* Maximale Zeilenlänge für Fließtext. */
+  --tap-min: 44px; /* Mindestgröße jedes Bedienelements. */
+  --button-h: 48px; /* Höhe der normalen Buttons. */
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --text-display: 600 96px/0.96 var(--font-display); /* Seitentitel (h1). Im Code fluid: clamp(48px,7cqw,96px). */
+  --text-title: 600 40px/1.1 var(--font-display); /* Abschnittstitel auf Startseite und Galerie. Fluid: clamp(28px,3cqw,40px). */
+  --text-heading: 600 32px/1.15 var(--font-display); /* Überschrift h2 auf Detailseiten und Albumtitel. Fluid: clamp(26px,2.6cqw,34px). */
+  --text-subheading: 600 24px/1.2 var(--font-display); /* Projekt-Name in Zeilen, Kennzahlen, Pi-Bereich. */
+  --text-lead: 400 21px/1.5 var(--font-sans); /* Ein Satz unter dem Seitentitel. Farbe `muted` oder `ink`, max. 40 Zeichen Breite pro Zeile. */
+  --text-body: 400 16px/1.55 var(--font-sans); /* Fließtext. Zeilenlänge `measure`. */
+  --text-small: 400 14px/1.5 var(--font-sans); /* Buttons klein, Bildunterschriften, Footer. */
+  --text-label: 500 12.5px/1 var(--font-mono); /* Eyebrow über Titeln. Immer in Großbuchstaben, in `muted`. */
+  --text-meta: 400 13px/1.4 var(--font-mono); /* Datum, Fotoanzahl, EXIF-Werte, Zähler. */
+  --text-tag: 500 12px/1 var(--font-mono); /* Tech-Stack-Tags. */
+  --text-caption: 500 11.5px/1.2 var(--font-mono); /* Bildunterschrift-Chip auf Fotos (`scrim`). */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 0.96;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.subheading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}

@@ -1,0 +1,8 @@
+# Enforce LF line endings on all platforms (macOS, WSL, Pi)
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.db binary
+*.sqlite binary

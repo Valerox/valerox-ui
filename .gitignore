@@ -1,0 +1,19 @@
+# Nuxt / Nitro (root and playground)
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Dependencies
+node_modules
+
+# Logs
+*.log
+
+# Misc
+.DS_Store
+.idea
+.env
+.env.*
