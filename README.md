@@ -22,15 +22,10 @@ That is all: CSS, fonts, the theme script in `<head>`, `lang="de"` and the
 `theme-color` meta are set by the layer, and all `Vx*` components are
 auto-imported.
 
-**Docker:** npm fetches the package with git, so the build stage needs it
-(Alpine images don't ship git):
-
-```dockerfile
-FROM node:26-alpine AS build
-RUN apk add --no-cache git
-```
-
-The runtime stage needs nothing: the layer is bundled into `.output`.
+**Docker:** nothing to add. The lockfile pins the tag's commit, and because
+the repo is public npm downloads that commit's tarball over HTTPS – `npm ci`
+needs neither git nor SSH keys (tested with neither available). The layer is
+bundled into `.output`, so the runtime stage doesn't need it either.
 
 ### Minimal layout
 

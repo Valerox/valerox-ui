@@ -9,7 +9,9 @@ no private data.
 
 ## Specifics
 - Consumers install it as a git dependency pinned to a tag
-  (`github:Valerox/valerox-ui#vX.Y.Z`). Their Docker build stage needs `git`.
+  (`github:Valerox/valerox-ui#vX.Y.Z`). Because the repo is public, npm fetches
+  the commit's tarball over HTTPS – Docker builds need no git/SSH. Making the
+  repo private would break every consumer's Docker build.
 - Only `nuxt.config.ts` and `app/` are shipped (`files` in package.json).
   `design/` and `.playground/` stay in the repo.
 - Paths in `nuxt.config.ts` must be absolute (`fileURLToPath(new URL(…))`):
