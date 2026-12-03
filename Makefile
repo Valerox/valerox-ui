@@ -1,8 +1,10 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev build test lint lint-fix typecheck sync-tokens release
+.PHONY: help install dev build test lint lint-fix typecheck sync-tokens release nextcloud nextcloud-build nextcloud-reset
 
 # release: new version, e.g. make release VERSION=1.1.0
 VERSION ?=
+# nextcloud: SSH alias of the host running Nextcloud AIO
+TARGET ?= pi
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -35,3 +37,12 @@ release: ## Tag a new version and push it (make release VERSION=x.y.z)
 	@test -n "$(VERSION)" || { echo "usage: make release VERSION=x.y.z"; exit 1; }
 	npm version $(VERSION) -m "chore: release v%s"
 	git push --follow-tags
+
+nextcloud-build: ## Build the Nextcloud CSS (integrations/nextcloud/dist/custom.css)
+	node integrations/nextcloud/build.mjs
+
+nextcloud: ## Apply the design to Nextcloud AIO on TARGET (default pi)
+	./integrations/nextcloud/apply.sh $(TARGET)
+
+nextcloud-reset: ## Remove the design from Nextcloud on TARGET again
+	./integrations/nextcloud/reset.sh $(TARGET)

@@ -1,0 +1,45 @@
+/*
+ * valerox design for Nextcloud (Custom CSS app, theming_customcss).
+ * Extra rules. build.mjs puts in front of them: the @font-face (Inter, inlined
+ * as data: URI – Nextcloud's CSP only allows fonts from 'self' or data:), the
+ * --vx-* tokens generated from app/assets/css/tokens.css and the variable
+ * mapping from variables.css.
+ *
+ * Approach: only Nextcloud's public CSS variables are mapped to the tokens,
+ * plus a few stable selectors (login box, popovers, modals). Internal class
+ * names change between Nextcloud versions – don't style them here.
+ *
+ * Theme selection:
+ * - Nextcloud's "system default" follows the OS (light/dark) like Nextcloud
+ *   itself; explicit light/dark choices set [data-theme-light|dark] on <body>.
+ * - High-contrast themes are left untouched (accessibility).
+ * - Header and login page sit on the admin background colour (#0b0c0e via
+ *   `occ theming:config background_color`), so they stay dark in both themes –
+ *   the logo is light on dark.
+ */
+
+/* Guest pages (login …): guest.css sets a fixed font list on body instead of
+   var(--font-face); `html body` outranks it */
+html body { font-family: var(--font-face); }
+
+/* Headings: tight tracking like the design's display styles */
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* Floating layers lose their shadow, so they get a hairline instead.
+   Only Nextcloud variables below: they also work in high-contrast mode. */
+.v-popper__inner,
+.modal-container {
+  border: 1px solid var(--color-border-maxcontrast);
+}
+
+/* Login and other guest pages: the box is a valerox card */
+.guest-box,
+.login-box {
+  background: var(--color-main-background) !important;
+  color: var(--color-main-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-container-large);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -9,6 +9,9 @@ dist
 # Dependencies
 node_modules
 
+# Generated Nextcloud CSS (make nextcloud-build)
+integrations/nextcloud/dist
+
 # Logs
 *.log
 

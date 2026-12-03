@@ -1,0 +1,58 @@
+/*
+ * Nextcloud variables → valerox tokens (--vx-*).
+ * `.vx-map` is a placeholder: build.mjs emits these declarations on every
+ * selector that sets the --vx-* values (so var() resolves against the right
+ * theme) and only where they are set (never in high-contrast mode).
+ */
+.vx-map {
+  /* Surfaces: page = bg, containers/cards = surface (like valerox-dev.de) */
+  --color-main-background: var(--vx-surface);
+  --color-main-background-rgb: var(--vx-surface-rgb);
+  --color-main-background-translucent: var(--vx-surface);
+  --color-main-background-blur: var(--vx-surface);
+  --filter-background-blur: none;
+  --gradient-main-background: var(--vx-surface) 0%, var(--vx-surface) 100%;
+  --color-background-hover: var(--vx-surface-2);
+  --color-background-dark: var(--vx-surface-2);
+  --color-background-darker: var(--vx-surface-3);
+  --color-placeholder-light: var(--vx-surface-2);
+  --color-placeholder-dark: var(--vx-surface-3);
+
+  /* Text */
+  --color-main-text: var(--vx-ink);
+  --color-text-maxcontrast: var(--vx-muted);
+  --color-text-maxcontrast-default: var(--vx-muted);
+  --color-text-maxcontrast-background-blur: var(--vx-muted);
+
+  /* Lines: hairlines decorative, control borders ≥3:1 */
+  --color-border: var(--vx-line);
+  --color-border-dark: var(--vx-line-2);
+  --color-border-maxcontrast: var(--vx-line-strong);
+
+  /* The one accent colour – flat, no gradients */
+  --color-primary: var(--vx-accent);
+  --color-primary-hover: var(--vx-accent-hover);
+  --color-primary-text: var(--vx-on-accent);
+  --color-primary-element: var(--vx-accent);
+  --color-primary-element-hover: var(--vx-accent-hover);
+  --color-primary-element-text: var(--vx-on-accent);
+  --color-primary-element-text-dark: var(--vx-on-accent);
+  --color-primary-light: var(--vx-accent-tint);
+  --color-primary-light-hover: var(--vx-accent-tint-hover);
+  --color-primary-light-text: var(--vx-accent-text);
+  --color-primary-element-light: var(--vx-accent-tint);
+  --color-primary-element-light-hover: var(--vx-accent-tint-hover);
+  --color-primary-element-light-text: var(--vx-accent-text);
+  --gradient-primary-background: linear-gradient(var(--vx-accent), var(--vx-accent));
+
+  /* No shadows – depth comes from lines and surfaces */
+  --color-box-shadow: transparent;
+
+  /* Type and radii from the tokens */
+  --font-face: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --border-radius-small: var(--vx-radius-xs);
+  --border-radius-element: var(--vx-radius-sm);
+  --border-radius-container: var(--vx-radius-md);
+  --border-radius-container-large: var(--vx-radius-lg);
+  --border-radius-rounded: var(--vx-radius-lg);
+}

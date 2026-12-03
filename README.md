@@ -80,6 +80,38 @@ An app can override any of them by creating a component with the same name.
 - No external requests: fonts come from `@fontsource-variable/*`.
 - UI language German; status words exactly „Online“, „In Arbeit“, „Offline“.
 
+## Nextcloud
+
+Nextcloud is PHP, so it can't extend the layer. `integrations/nextcloud/`
+applies the same design through Nextcloud's own mechanisms:
+
+- **Theming app** (`occ theming:config`): name „Cloud“, wordmark logo and
+  favicon (`assets/`), accent and background colour from the tokens, slogan,
+  imprint/privacy links to valerox-dev.de.
+- **Custom CSS app** (`theming_customcss`): `dist/custom.css`, built by
+  `build.mjs` from `variables.css` (Nextcloud CSS variables → tokens),
+  `custom.css` (login box, popovers, guest font) and the tokens; Inter is
+  inlined as a `data:` URI because Nextcloud's CSP allows fonts only from
+  `'self'` or `data:`.
+
+| Command | What it does |
+|---------|--------------|
+| `make nextcloud` | Build and apply to Nextcloud AIO on `TARGET` (default `pi`) via SSH + `occ` |
+| `make nextcloud-build` | Only build `integrations/nextcloud/dist/custom.css` |
+| `make nextcloud-reset` | Remove it again (Nextcloud defaults) |
+
+Settings via env: `NC_CONTAINER` (default `nextcloud-aio-nextcloud`),
+`NC_NAME`, `NC_URL`, `NC_SLOGAN`, `NC_IMPRINT`, `NC_PRIVACY`.
+After a token change or a design release, run `make nextcloud` again.
+
+Behaviour: the system default follows the OS (light/dark) like Nextcloud;
+users can pick light/dark in their personal settings. High-contrast themes are
+left alone. Header and login page stay on the dark background in both themes.
+Only Nextcloud's public CSS variables and a few stable selectors are touched,
+so Nextcloud updates shouldn't break it – check the login page after a major
+update anyway. The wordmark was outlined from Inter Tight 600 (-0.02em), so
+it needs no font.
+
 ## Develop
 
 | Command | What it does |

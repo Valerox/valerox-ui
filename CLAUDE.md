@@ -40,6 +40,16 @@ no private data.
 | `make sync-tokens` | `design/tokens.css` → `app/assets/css/tokens.css` |
 | `make release VERSION=x.y.z` | `npm version` (commit + tag) and push |
 
+## Nextcloud (`integrations/nextcloud/`)
+- Applied with `make nextcloud TARGET=pi` (SSH + `occ` in the AIO container,
+  no files on the host). Reversible with `make nextcloud-reset`.
+- Only map Nextcloud's public CSS variables (`variables.css`) and a few stable
+  selectors (`custom.css`). No internal Nextcloud class names.
+- `--vx-*` exist only outside high-contrast mode; rules in `custom.css` use
+  Nextcloud variables so they keep working there.
+- The generated CSS must stay under 120 KiB (one `occ` argument); build.mjs
+  checks it. Only Inter is inlined (decision: size vs. look).
+
 ## Deviations from the standard stack
 - A layer, not an app: no server routes, database, Dockerfile, compose or
   deploy. Tests = typecheck + build of the playground.
